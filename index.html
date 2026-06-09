@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exam Practice Coach</title>
+  </head>
+  <body>
+    <div id="app-root" class="flex h-full">
+      <aside id="sidebar" class="w-56 flex-shrink-0 border-r border-border-DEFAULT bg-bg-secondary flex flex-col h-full transition-all duration-200">
+        <div class="h-8 drag-region flex-shrink-0"></div>
+        <div class="px-4 pb-3 no-drag">
+          <button type="button" id="go-home" class="text-left w-full no-drag">
+            <p class="text-xs text-text-muted uppercase tracking-wider">Exam Practice Coach</p>
+            <p class="text-sm font-semibold text-text-primary mt-0.5">Study overview</p>
+          </button>
+        </div>
+        <div class="px-3 mb-3 no-drag">
+          <button type="button" id="upload-btn-sidebar"
+            class="w-full py-2.5 rounded-lg bg-accent hover:bg-accent-dark text-white text-sm font-medium transition-colors no-drag">
+            + Upload Materials
+          </button>
+        </div>
+        <nav class="flex-1 overflow-y-auto px-2 pb-2 no-drag">
+          <p class="text-xs text-text-muted uppercase tracking-wide px-2 mb-2">Courses</p>
+          <div id="course-list"></div>
+          <p class="text-xs text-text-muted uppercase tracking-wide px-2 mb-2 mt-4">Navigate</p>
+          <button class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm text-text-secondary hover:bg-bg-hover hover:text-text-primary transition-colors mb-0.5 no-drag" data-page="practice" type="button">Practice</button>
+          <button class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm text-text-secondary hover:bg-bg-hover hover:text-text-primary transition-colors mb-0.5 no-drag" data-page="study-map" type="button">Study Map</button>
+          <button class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm text-text-secondary hover:bg-bg-hover hover:text-text-primary transition-colors mb-0.5 no-drag" data-page="library" type="button">Library</button>
+          <button class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm text-text-secondary hover:bg-bg-hover hover:text-text-primary transition-colors mb-0.5 no-drag" data-page="settings" type="button">Settings</button>
+        </nav>
+        <div class="px-3 py-3 border-t border-border-DEFAULT no-drag">
+          <span id="api-status" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-bg-hover text-text-muted border-border-DEFAULT">Connecting…</span>
+          <button type="button" id="sidebar-toggle" class="mt-2 text-xs text-text-muted hover:text-text-secondary no-drag w-full text-left">Hide sidebar</button>
+        </div>
+      </aside>
+      <div id="sidebar-reveal" class="hidden fixed left-0 top-8 z-40 no-drag">
+        <button type="button" class="px-2 py-3 rounded-r-lg bg-bg-secondary border border-l-0 border-border-DEFAULT text-xs text-text-secondary hover:text-text-primary">Show</button>
+      </div>
+      <main class="flex-1 flex flex-col overflow-hidden bg-bg-primary">
+        <div class="h-8 drag-region flex-shrink-0"></div>
+        <section id="page-content" class="flex-1 overflow-y-auto no-drag">
+          <div class="max-w-3xl mx-auto px-8 py-6"></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
